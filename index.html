@@ -81,14 +81,7 @@ footer button{height:46px;width:105px;text-align:right;font-size:15px}
 .stack img{height:100%;object-fit:contain;background:#fffaf6}
 #turn{min-height:48px;color:var(--wine)}
 @media(max-height:740px){.paper{padding-block:12px}.bow{width:58px}.headline{margin:0 auto 7px;font-size:23px}.cover{max-width:36dvh}h1{margin:12px 0 3px}.hotel{padding-top:5px}p{margin:6px auto 12px}.when{margin-bottom:12px;padding:10px 0}.when strong{font-size:28px}#copy{margin:6px auto}address{margin-bottom:8px}}
-@media(prefers-reduced-motion:no-preference){
-.active h2,.active .paper{animation:rise .68s both}
-.active p,.active .when{animation:rise .65s .15s both}
-.active .portraits button,.active .stack{animation:rise .75s .28s both}
-.active .portraits button:nth-child(2){animation-delay:.43s}
-.active .portraits button:nth-child(3){animation-delay:.57s}
-@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}}
-}
+/* Keep content visible throughout preview and activation. */
 main img{-webkit-user-drag:none}footer{transition:opacity .2s}main.moving footer{opacity:0;pointer-events:none}
 #music{position:fixed;top:calc(8px + env(safe-area-inset-top));right:max(8px,calc(50% - 230px));width:46px;height:46px;z-index:8;display:grid;place-items:center;color:#fff8eb}
 #music span{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:repeating-radial-gradient(#86364a 0 2px,#9d4758 2px 3px);border:2px solid #fff8ef;box-shadow:0 2px 8px #55233533;font:21px Georgia}
@@ -191,7 +184,7 @@ function draw(t){
  pair.progress=t
  from.style.transform='translate3d(0,'+(-dir*t*106)+'%,0) scale('+(1-.09*t)+')'
  to.style.transform='translate3d(0,'+(dir*(1-t)*55)+'%,0) scale('+(.88+.12*t)+')'
- to.style.opacity=.48+.52*t
+
  from.style.borderRadius=to.style.borderRadius=(24*Math.sin(Math.PI*t))+'px'
 }
 function settle(commit){
@@ -212,7 +205,7 @@ function settle(commit){
   }
   to.classList.remove('preview')
   to.inert=false
-  for(const page of [from,to])for(const prop of ['transform','opacity','borderRadius','zIndex'])page.style[prop]=''
+  for(const page of [from,to])for(const prop of ['transform','borderRadius','zIndex'])page.style[prop]=''
   book.classList.remove('moving')
   pair=null
   busy=false
